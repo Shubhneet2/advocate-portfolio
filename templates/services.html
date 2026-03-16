@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Legal Services – Advocate Sukhwinder Khurana{% endblock %}
+
+{% block content %}
+{% include "navbar.html" %}
+
+<!-- PAGE HEADER -->
+<div class="page-hdr">
+  <div class="sec-eyebrow lt"><i class="fa-solid fa-briefcase"></i> What We Offer</div>
+  <h1 class="page-hdr-title">Legal <span style="color:var(--gold)">Services</span></h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SERVICE CARDS GRID
+═══════════════════════════════════════════════════════════ -->
+<section class="sec">
+  <div class="sec-center">
+    <div class="sec-eyebrow" style="justify-content:center"><i class="fa-solid fa-gavel"></i> Practice Areas</div>
+    <h2 class="sec-title">Comprehensive Legal Representation</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="cards-grid">
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="scard-title">Criminal Defense</div>
+      <div class="scard-desc">Bail applications, FIR quashing, trial defense, High Court appeals, NDPS cases, and anticipatory bail.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+      <div class="scard-title">Civil Litigation</div>
+      <div class="scard-desc">Recovery suits, injunction petitions, declaratory suits, execution proceedings, writ petitions.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-people-roof"></i></div>
+      <div class="scard-title">Family Law</div>
+      <div class="scard-desc">Divorce, child custody, maintenance claims, domestic violence, succession, and guardianship matters.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-house-chimney"></i></div>
+      <div class="scard-title">Property Disputes</div>
+      <div class="scard-desc">Title disputes, possession matters, partition suits, mutation disputes, and revenue court matters.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-comments"></i></div>
+      <div class="scard-title">Legal Consultation</div>
+      <div class="scard-desc">Case assessment, rights advisory, legal opinion, pre-litigation strategy, and document review.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+    <div class="scard">
+      <div class="scard-icon"><i class="fa-solid fa-landmark"></i></div>
+      <div class="scard-title">Court Representation</div>
+      <div class="scard-desc">Sessions Court, High Court, consumer forums, tribunals, and appellate court appearances.</div>
+      <a href="{{ url_for('contact') }}" class="btn-n" style="margin-top:12px;font-size:9px;padding:7px 14px">Get Advice</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+  <h2 class="cta-h">Need Legal Assistance?</h2>
+  <p class="cta-sub">Schedule a consultation for expert legal advice.</p>
+  <a href="{{ url_for('contact') }}" class="btn-g">Book Consultation</a>
+</div>
+
+{% include "footer.html" %}
+{% endblock %}

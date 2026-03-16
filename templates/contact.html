@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Contact – Advocate Sukhwinder Khurana{% endblock %}
+
+{% block content %}
+{% include "navbar.html" %}
+
+<!-- PAGE HEADER -->
+<div class="page-hdr">
+  <div class="sec-eyebrow lt"><i class="fa-solid fa-envelope"></i> Get In Touch</div>
+  <h1 class="page-hdr-title">Book a <span style="color:var(--gold)">Consultation</span></h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT ROW
+═══════════════════════════════════════════════════════════ -->
+<section class="sec">
+  <div class="contact-row">
+
+    <!-- LEFT – Office info -->
+    <div>
+      <div class="sec-eyebrow"><i class="fa-solid fa-building-columns"></i> Office Details</div>
+      <h2 class="sec-title" style="font-size:18px">Get In Touch</h2>
+      <div class="gold-rule"></div>
+      <p class="body-txt">Reach out for a confidential consultation. We respond to all enquiries within 24 hours.</p>
+
+      <ul class="ci-list">
+        <li class="ci-item">
+          <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="ci-label">Address</div>
+            <div class="ci-val">Chamber 17 &amp; 18<br/>Phillaur Sessions &amp; High Courts<br/>Phillaur, Punjab</div>
+          </div>
+        </li>
+        <li class="ci-item">
+          <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-val">+91 7611860001</div>
+          </div>
+        </li>
+        <li class="ci-item">
+          <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-val">advsukhwindersingh50@gmail.com</div>
+          </div>
+        </li>
+        <li class="ci-item">
+          <div class="ci-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <div class="ci-label">Hours</div>
+            <div class="ci-val">Mon–Sat: 10:00 AM – 6:00 PM<br/>Sunday: By Appointment</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- RIGHT – Contact form -->
+    <div class="form-card">
+      <div class="form-title">Send a Message</div>
+
+      <!-- Flash message area -->
+      <div id="formMsg" class="form-flash" style="display:none"></div>
+
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="fName">Full Name *</label>
+          <input class="form-control form-inp" id="fName" type="text" placeholder="Your full name" required/>
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+        <div>
+          <label class="field-label" for="fPhone">Phone *</label>
+          <input class="form-control form-inp" id="fPhone" type="tel" placeholder="+91 XXXXX XXXXX" required/>
+          <div class="invalid-feedback">Please enter a valid phone number.</div>
+        </div>
+      </div>
+
+      <label class="field-label" for="fEmail">Email Address</label>
+      <input class="form-control form-inp" id="fEmail" type="email" placeholder="your@email.com" style="margin-bottom:10px"/>
+
+      <label class="field-label" for="fCase">Type of Case *</label>
+      <select class="form-control form-inp" id="fCase" required style="margin-bottom:10px">
+        <option value="" disabled selected>Select practice area…</option>
+        <option>Criminal Defense</option>
+        <option>Civil Litigation</option>
+        <option>Family Law</option>
+        <option>Property Disputes</option>
+        <option>Legal Consultation</option>
+        <option>Court Representation</option>
+        <option>Other</option>
+      </select>
+
+      <label class="field-label" for="fMsg">Brief Description *</label>
+      <textarea class="form-control form-inp" id="fMsg" rows="4" placeholder="Briefly describe your legal situation…" required style="margin-bottom:14px"></textarea>
+
+      <button class="btn-g" id="submitBtn" type="button" style="width:100%;padding:11px;font-size:10px" onclick="submitForm()">
+        Send Message
+      </button>
+
+      <div class="form-disc"><i class="fa-solid fa-lock"></i> All information is kept strictly confidential.</div>
+    </div>
+
+  </div><!-- /.contact-row -->
+</section>
+
+{% include "footer.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // ── Contact form validation & AJAX submit ────────────────
+  function submitForm() {
+    const name  = document.getElementById('fName');
+    const phone = document.getElementById('fPhone');
+    const caseT = document.getElementById('fCase');
+    const msg   = document.getElementById('fMsg');
+    const flash = document.getElementById('formMsg');
+    const btn   = document.getElementById('submitBtn');
+
+    // Simple front-end validation
+    let valid = true;
+    [name, phone, caseT, msg].forEach(el => {
+      if (!el.value.trim()) {
+        el.classList.add('is-invalid');
+        valid = false;
+      } else {
+        el.classList.remove('is-invalid');
+      }
+    });
+    if (!valid) return;
+
+    // Phone number basic check
+    const phoneRegex = /^[+\d\s\-]{7,15}$/;
+    if (!phoneRegex.test(phone.value.trim())) {
+      phone.classList.add('is-invalid');
+      return;
+    }
+
+    // Send via fetch
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    fetch('/submit-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:  name.value.trim(),
+        phone: phone.value.trim(),
+        email: document.getElementById('fEmail').value.trim(),
+        case:  caseT.value,
+        message: msg.value.trim()
+      })
+    })
+    .then(r => r.json())
+    .then(() => {
+      flash.textContent = '✔ Your message has been sent! We will contact you within 24 hours.';
+      flash.className = 'form-flash form-flash--success';
+      flash.style.display = 'block';
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#2a7d4f';
+      [name, phone, document.getElementById('fEmail'), caseT, msg].forEach(el => el.value = '');
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+        flash.style.display = 'none';
+      }, 5000);
+    })
+    .catch(() => {
+      flash.textContent = '✖ Something went wrong. Please try again.';
+      flash.className = 'form-flash form-flash--error';
+      flash.style.display = 'block';
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+    });
+  }
+</script>
+{% endblock %}

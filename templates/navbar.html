@@ -1,0 +1,29 @@
+<!-- ═══════════════════════════════════════════════════════════
+     SHARED NAVIGATION BAR
+     Sticky top navbar with gold underline hover effect
+═══════════════════════════════════════════════════════════ -->
+<nav class="site-nav" id="siteNav">
+  <div class="nav-inner">
+
+    <!-- Brand -->
+    <a href="{{ url_for('dashboard') }}" class="nav-brand">
+      <i class="fa-solid fa-scale-balanced nav-brand-icon"></i>
+      <span>Advocate Sukhwinder Khurana</span>
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="nav-toggler" id="navToggler" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Links -->
+    <div class="nav-links" id="navLinks">
+      <a href="{{ url_for('dashboard') }}" class="nl {% if request.endpoint == 'dashboard' %}act{% endif %}">Home</a>
+      <a href="{{ url_for('about') }}"     class="nl {% if request.endpoint == 'about'     %}act{% endif %}">About Advocate</a>
+      <a href="{{ url_for('services') }}"  class="nl {% if request.endpoint == 'services'  %}act{% endif %}">Legal Services</a>
+      <a href="{{ url_for('blog') }}"      class="nl {% if request.endpoint == 'blog'       %}act{% endif %}">Blog</a>
+      <a href="{{ url_for('contact') }}"   class="nl nav-cta">Book Consultation</a>
+    </div>
+
+  </div><!-- /.nav-inner -->
+</nav>

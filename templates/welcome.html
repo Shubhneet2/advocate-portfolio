@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Welcome – Advocate Sukhwinder Khurana{% endblock %}
+
+{% block content %}
+<!-- ═══════════════════════════════════════════════════════════
+     WELCOME / LANDING PAGE
+     Full-screen hero with Navy background + gold accents
+═══════════════════════════════════════════════════════════ -->
+<div class="welcome-page">
+
+  <!-- Decorative dot-grid overlay (::after handled in CSS) -->
+
+  <!-- Radial gold glow (::before handled in CSS) -->
+
+  <!-- Scales of Justice watermark -->
+  <div class="w-scales"><i class="fa-solid fa-scale-balanced"></i></div>
+
+  <!-- Centre content -->
+  <div class="w-content">
+
+    <!-- Eyebrow label -->
+    <div class="w-eyebrow">Advocate &amp; Legal Counsel</div>
+
+    <!-- Name -->
+    <h1 class="w-name">Advocate Sukhwinder Khurana</h1>
+
+    <!-- Gold divider -->
+    <div class="w-divider">
+      <span></span>
+      <i></i>
+      <span></span>
+    </div>
+
+    <!-- Chamber details -->
+    <p class="w-chamber">
+      Bar & Counsils<br/>
+      Chamber 17 &amp; 18<br/>
+      Phillaur Sessions and High Courts
+    </p>
+
+    <!-- Tagline -->
+    <p class="w-tagline">"Committed to Justice. Guided by Experience."</p>
+
+    <!-- CTA Button -->
+    <a href="{{ url_for('dashboard') }}" class="btn-enter">
+      Explore &nbsp;<i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+  </div><!-- /.w-content -->
+</div><!-- /.welcome-page -->
+{% endblock %}

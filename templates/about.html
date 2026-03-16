@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}About – Advocate Sukhwinder Khurana{% endblock %}
+
+{% block content %}
+{% include "navbar.html" %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE HEADER
+═══════════════════════════════════════════════════════════ -->
+<div class="page-hdr">
+  <div class="sec-eyebrow lt"><i class="fa-solid fa-user-tie"></i> Know Your Advocate</div>
+  <h1 class="page-hdr-title">About Advocate<br/><span style="color:var(--gold)">Sukhwinder Khurana</span></h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROFILE SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="sec">
+  <div class="about-row">
+    <div class="about-photo-wrap">
+      <div class="about-photo" style="height:280px">
+        <i class="fa-solid fa-user-tie"></i>
+        <div class="about-badge">
+          <span class="badge-n">20+</span>
+          <span class="badge-t">Years of<br/>Practice</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-eyebrow"><i class="fa-solid fa-scale-balanced"></i> Profile</div>
+      <h2 class="sec-title">A Steady Hand in<br/>Legal Complexity</h2>
+      <div class="gold-rule"></div>
+      <p class="body-txt">
+        Legal challenges don't happen in a vacuum — they happen to real people with real lives.
+        Advocate Sukhwinder Khurana founded his legal practice on the belief that every client
+        deserves legal representation that is both sophisticated and compassionate.
+      </p>
+      <p class="body-txt">
+        With <strong>20+ years of courtroom experience</strong>, he has built a strong reputation
+        for clarity, dedication, and effective legal advocacy. His focus is to simplify complex
+        legal matters while protecting the interests of every client.
+      </p>
+      <div class="highlight-list">
+        <div class="hl-item"><div class="hl-dot"></div>Practicing since 2004 at Phillaur Courts</div>
+        <div class="hl-item"><div class="hl-dot"></div>Chamber 17 &amp; 18, Phillaur Court Complex</div>
+        <div class="hl-item"><div class="hl-dot"></div>Punjab &amp; Haryana High Court, Chandigarh</div>
+        <div class="hl-item"><div class="hl-dot"></div>Member of the Punjab Bar Association</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EDUCATION & ACHIEVEMENTS
+═══════════════════════════════════════════════════════════ -->
+<section class="sec ivory">
+  <div class="sec-center">
+    <div class="sec-eyebrow" style="justify-content:center"><i class="fa-solid fa-graduation-cap"></i> Credentials</div>
+    <h2 class="sec-title">Education &amp; Achievements</h2>
+    <div class="gold-rule"></div>
+  </div>
+
+  <!-- Education card -->
+  <div class="edu-card">
+    <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div>
+      <div class="edu-deg">Bachelor of Laws (LLB)</div>
+      <div class="edu-univ">Chaudhary Charan Singh University, Meerut</div>
+      <div class="edu-loc">Uttar Pradesh, India</div>
+    </div>
+  </div>
+
+  <!-- Achievement cards -->
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon"><i class="fa-solid fa-calendar-days"></i></div>
+      <div class="ach-num">20+</div>
+      <div class="ach-lbl">Years Practice</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><i class="fa-solid fa-folder-open"></i></div>
+      <div class="ach-num">2500+</div>
+      <div class="ach-lbl">Cases Resolved</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><i class="fa-solid fa-id-card"></i></div>
+      <div class="ach-lbl" style="margin-top:8px">Bar Association<br/>Member</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><i class="fa-solid fa-landmark"></i></div>
+      <div class="ach-lbl" style="margin-top:8px">High Court<br/>Advocate</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+  <h2 class="cta-h">Ready to Discuss Your Case?</h2>
+  <p class="cta-sub">Book a confidential consultation with Advocate Sukhwinder Khurana today.</p>
+  <a href="{{ url_for('contact') }}" class="btn-g">Book Consultation</a>
+</div>
+
+{% include "footer.html" %}
+{% endblock %}
